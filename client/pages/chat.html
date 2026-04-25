@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | UniTrade</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <!-- Load Socket.io Client Library -->
+  <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+</head>
+<body style="overflow: hidden;"> <!-- Prevent body scroll so only chat panes scroll -->
+
+  <div class="bg-shape shape-2" style="top: -200px; right: -200px; opacity: 0.15;"></div>
+  
+  <nav class="navbar glass-effect">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">🎓</span><span class="logo-text">UniTrade</span>
+      </a>
+      <div class="nav-links">
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="chat.html" class="nav-link active">Messages</a>
+        <button class="btn btn-outline" onclick="api.clearToken(); window.location.href='../index.html'">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container page-container fade-in-up" style="padding-top: 90px; padding-bottom: 20px;">
+    
+    <div class="chat-layout">
+      <!-- Sidebar (Conversations List) -->
+      <aside class="chat-sidebar" id="mobile-sidebar">
+        <div class="chat-sidebar-header">
+          <h3 style="font-size: 1.2rem;">Inbox</h3>
+        </div>
+        <div class="chat-list" id="conversation-list">
+          <div style="padding: 20px; text-align: center; color: var(--text-secondary);">Loading chats...</div>
+          <!-- Dynamically populated -->
+        </div>
+      </aside>
+
+      <!-- Main Message Window -->
+      <main class="chat-main" id="chat-window">
+        <!-- Empty State -->
+        <div id="chat-empty-state" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary);">
+          <div style="font-size: 3rem; margin-bottom: 10px;">💬</div>
+          <h3>Select a conversation</h3>
+          <p>Choose a chat from the sidebar to view messages.</p>
+        </div>
+
+        <!-- Active Chat State (Hidden by default) -->
+        <div id="chat-active-state" style="display: none; display: flex; flex-direction: column; height: 100%;">
+          
+          <header class="chat-main-header">
+            <button class="btn btn-outline" id="btn-back-mobile" style="display:none; padding: 4px 10px;">&larr;</button>
+            <div class="avatar" id="active-chat-avatar" style="width:40px;height:40px;border-radius:50%;background:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-weight:700;">?</div>
+            <div>
+              <h4 id="active-chat-name">User Name</h4>
+              <p style="font-size: 0.8rem; color: var(--text-secondary);" id="active-chat-listing">Listing details...</p>
+            </div>
+          </header>
+
+          <div class="chat-messages" id="message-container">
+            <!-- Bubbles get injected here -->
+          </div>
+
+          <div style="padding: 0 16px; font-size:0.8rem; color:var(--text-secondary); min-height:16px;">
+            <span id="typing-indicator" style="display:none;">User is typing...</span>
+          </div>
+
+          <footer class="chat-footer">
+            <form id="chat-form" style="display: flex; gap: 10px; width: 100%;">
+              <input type="text" id="chat-input" class="chat-input" placeholder="Type your message..." autocomplete="off">
+              <button type="submit" class="btn btn-primary" id="btn-send">Send</button>
+            </form>
+          </footer>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/chat.js"></script>
+</body>
+</html>

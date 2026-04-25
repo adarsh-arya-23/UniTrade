@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UniTrade - The exclusive, secure marketplace for college students. Buy and sell with trust.">
+  <title>UniTrade | Campus Marketplace</title>
+
+  <!-- Google Fonts: Inter for that premium, modern SaaS feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Animated Background Elements for Glassmorphism Context -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar glass-effect">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">UniTrade</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Explore</a>
+        <a href="pages/login.html" class="btn btn-outline" id="nav-login">Log In</a>
+        <a href="pages/register.html" class="btn btn-primary" id="nav-signup">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-container">
+      <div class="hero-content fade-in-up">
+        <div class="badge">Exclusive to College Students</div>
+        <h1 class="hero-title">Buy & Sell on Campus with <span class="text-gradient">Total Trust.</span></h1>
+        <p class="hero-subtitle">
+          No shipping, no strangers. Your verified campus marketplace for textbooks, electronics, and dorm essentials.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/register.html" class="btn btn-primary btn-large">Join Your Campus</a>
+          <a href="#explore" class="btn btn-secondary btn-large">Browse Items</a>
+        </div>
+      </div>
+      
+      <!-- Hero Mockup/Illustration area -->
+      <div class="hero-visual fade-in-up delay-1">
+        <div class="glass-card hero-mockcard">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=400" alt="Macbook Listing Mockup" class="mockcard-img">
+          <div class="mockcard-details">
+            <h4>MacBook Pro M1</h4>
+            <div class="mockcard-meta">
+              <span class="price">$850</span>
+              <span class="condition">Like New</span>
+            </div>
+            <div class="seller-info">
+              <div class="avatar">👨‍🎓</div>
+              <span>Verified Senior</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

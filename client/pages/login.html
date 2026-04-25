@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | UniTrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Scoped Auth Page Styles matching Register */
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: var(--spacing-md);
+      position: relative;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+    .auth-header {
+      margin-bottom: var(--spacing-lg);
+    }
+    .auth-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .auth-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .form-group {
+      text-align: left;
+      margin-bottom: var(--spacing-md);
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color var(--transition-fast);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+    .alert {
+      padding: 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-bottom: var(--spacing-md);
+      display: none;
+    }
+    .alert-error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+    .auth-footer {
+      margin-top: var(--spacing-md);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    .auth-footer a {
+      color: var(--brand-primary);
+      font-weight: 500;
+    }
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+    .top-left-logo {
+      position: absolute;
+      top: 24px;
+      left: 32px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2" style="top: auto; bottom: -100px; right: -100px;"></div>
+
+  <div class="auth-container">
+    <a href="../index.html" class="logo top-left-logo fade-in-up">
+      <span class="logo-icon">🎓</span><span class="logo-text">UniTrade</span>
+    </a>
+
+    <div class="glass-card auth-card fade-in-up delay-1">
+      <div class="auth-header">
+        <h2>Welcome <span class="text-gradient">Back</span></h2>
+        <p>Log in to manage your listings and chats.</p>
+      </div>
+
+      <div id="login-alert" class="alert alert-error"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">College Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="student@college.edu" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="login-btn">
+          Log In
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore | UniTrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Specific search bar styling */
+    .search-bar {
+      width: 100%;
+      position: relative;
+      margin-bottom: var(--spacing-lg);
+    }
+    .search-input {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      font-size: 1.1rem;
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+    .search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0.6rem 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Abstract Backgrounds -->
+  <div class="bg-shape shape-1" style="top: -100px; left: -200px; opacity: 0.3;"></div>
+  
+  <!-- Navigation Bar -->
+  <nav class="navbar glass-effect">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">🎓</span><span class="logo-text">UniTrade</span>
+      </a>
+      <div class="nav-links">
+        <a href="explore.html" class="nav-link active">Explore</a>
+        <a href="dashboard.html" class="nav-link" id="nav-dashboard" style="display:none;">Dashboard</a>
+        <button class="btn btn-outline" id="nav-logout" style="display:none;" onclick="api.clearToken(); window.location.href='../index.html'">Log Out</button>
+        <a href="login.html" class="btn btn-outline" id="nav-login">Log In</a>
+        <a href="register.html" class="btn btn-primary" id="nav-signup">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container page-container">
+    
+    <!-- Search Bar -->
+    <div class="search-bar fade-in-up">
+      <form id="search-form">
+        <input type="text" id="search-query" class="search-input" placeholder="Search for textbooks, laptops, dorm gear...">
+        <button type="submit" class="btn btn-primary search-btn">Search</button>
+      </form>
+    </div>
+
+    <!-- Main Layout: Sidebar + Grid -->
+    <div class="layout-sidebar-main fade-in-up delay-1">
+      
+      <!-- Filters Panel -->
+      <aside class="glass-card filters-panel">
+        <h3>Filters</h3>
+        <form id="filter-form">
+          <div class="filter-group">
+            <label style="display:block; margin-bottom:5px; font-size:0.85rem; color:var(--text-secondary);">Category</label>
+            <select id="filter-category">
+              <option value="">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Books">Books/Textbooks</option>
+              <option value="Furniture">Furniture & Dorm</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label style="display:block; margin-bottom:5px; font-size:0.85rem; color:var(--text-secondary);">Condition</label>
+            <select id="filter-condition">
+              <option value="">Any Condition</option>
+              <option value="New">New</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+
+          <div class="filter-group" style="display: flex; gap: 10px;">
+            <div style="flex:1;">
+              <input type="number" id="filter-minPrice" placeholder="Min $" min="0">
+            </div>
+            <div style="flex:1;">
+              <input type="number" id="filter-maxPrice" placeholder="Max $" min="0">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-secondary" style="width: 100%;">Apply Filters</button>
+        </form>
+      </aside>
+
+      <!-- Feed Grid -->
+      <main>
+        <div id="loading" style="text-align:center; padding: 2rem;">Loading listings...</div>
+        <div class="listings-grid" id="listings-feed">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/explore.js"></script>
+</body>
+</html>

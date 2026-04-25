@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | UniTrade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="bg-shape shape-1" style="top: -100px; left: -200px; opacity: 0.2;"></div>
+  
+  <nav class="navbar glass-effect">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">🎓</span><span class="logo-text">UniTrade</span>
+      </a>
+      <div class="nav-links">
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <button class="btn btn-outline" onclick="api.clearToken(); window.location.href='../index.html'">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container page-container fade-in-up">
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--spacing-lg);">
+      <div>
+        <h1 style="font-size: 2.5rem;">Seller <span class="text-gradient">Dashboard</span></h1>
+        <p style="color: var(--text-secondary);">Manage your campus inventory.</p>
+      </div>
+      <button class="btn btn-primary btn-large" id="btn-show-create">+ Sell an Item</button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" id="dashboard-stats">
+      <div class="glass-card stat-card">
+        <div class="stat-value" id="stat-active">--</div>
+        <div class="stat-label">Active Listings</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-value" id="stat-sold">--</div>
+        <div class="stat-label">Items Sold</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-value" id="stat-revenue" style="color: #10b981;">$--</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="glass-card stat-card">
+        <div class="stat-value" id="stat-trust" style="color: #f59e0b;">5.0 ★</div>
+        <div class="stat-label">Trust Score</div>
+      </div>
+    </div>
+
+    <!-- Create Listing Form (Hidden by default) -->
+    <div class="glass-card" id="create-listing-panel" style="display: none; margin-bottom: var(--spacing-xl);">
+      <h3 style="margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">Post a New Item</h3>
+      <form id="create-listing-form" enctype="multipart/form-data">
+        
+        <div class="filter-group">
+          <label style="display:block; margin-bottom:5px;">Title</label>
+          <input type="text" id="l-title" required maxlength="100">
+        </div>
+        
+        <div style="display:flex; gap:1rem;">
+          <div class="filter-group" style="flex:1;">
+            <label style="display:block; margin-bottom:5px;">Price ($)</label>
+            <input type="number" id="l-price" required min="0">
+          </div>
+          <div class="filter-group" style="flex:1;">
+            <label style="display:block; margin-bottom:5px;">Category</label>
+            <select id="l-category" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Books">Books/Textbooks</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="filter-group" style="flex:1;">
+            <label style="display:block; margin-bottom:5px;">Condition</label>
+            <select id="l-condition" required>
+              <option value="New">New</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Poor">Poor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label style="display:block; margin-bottom:5px;">Item Description</label>
+          <textarea id="l-description" required style="width:100%; padding:0.6rem; background:rgba(0,0,0,0.2); border:1px solid var(--glass-border); color:#fff; border-radius:var(--radius-sm); min-height:80px;"></textarea>
+        </div>
+
+        <div class="filter-group">
+          <label style="display:block; margin-bottom:5px;">Preferred Campus Meeting Location</label>
+          <input type="text" id="l-location" required placeholder="e.g., Main Library Cafe">
+        </div>
+
+        <div class="filter-group">
+          <label style="display:block; margin-bottom:5px;">Images (Max 5, JPG/PNG)</label>
+          <input type="file" id="l-images" multiple accept="image/jpeg, image/png, image/webp" style="padding: 0;">
+        </div>
+
+        <div style="display:flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn btn-primary" id="btn-submit-listing">Publish Listing</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('create-listing-panel').style.display='none'">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Active Listings Grid -->
+    <h3 style="margin-bottom: var(--spacing-md);">Your Active Inventory</h3>
+    <div class="listings-grid" id="my-listings-feed">
+      <!-- Dynamically Populated -->
+    </div>
+
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
